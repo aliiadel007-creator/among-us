@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AMONG US IRL</title>
+<style>
+:root{
+  --bg:#060c1a;--panel:#111c31;--panel2:#172640;--line:#293b5b;
+  --muted:#9aabc6;--white:#f5f8ff;--cyan:#58d8ff;--cyan-dark:#2185a8;
+  --red:#ff5266;--red-dark:#a72c40;--green:#55e0a1;--green-dark:#1d9362;
+  --yellow:#ffd45c;--purple:#b8a1e8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh}
+body{
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.55) 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 12%,rgba(255,255,255,.45) 50%,transparent 51%),
+    radial-gradient(1px 1px at 34% 64%,rgba(255,255,255,.35) 50%,transparent 51%),
+    radial-gradient(2px 2px at 88% 44%,rgba(120,215,255,.5) 50%,transparent 51%),
+    radial-gradient(1px 1px at 62% 82%,rgba(255,255,255,.4) 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 88%,rgba(255,255,255,.35) 50%,transparent 51%),
+    radial-gradient(1px 1px at 51% 27%,rgba(255,255,255,.4) 50%,transparent 51%),
+    radial-gradient(ellipse at 50% -15%,#214273 0,#0d1b36 42%,#050a16 80%);
+  background-color:var(--bg);
+  color:var(--white);
+  font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{
+  border:0;cursor:pointer;font-weight:800;letter-spacing:.04em;
+  border-radius:13px;padding:13px 17px;color:#06101d;
+  background:var(--cyan);box-shadow:0 4px 0 var(--cyan-dark);
+  transition:transform .12s,filter .12s,box-shadow .12s;
+  min-height:44px;
+}
+button:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+button.secondary{background:#243859;color:#eef4ff;box-shadow:0 4px 0 #132037}
+button.danger{background:var(--red);box-shadow:0 4px 0 var(--red-dark);color:#fff}
+button.good{background:var(--green);box-shadow:0 4px 0 var(--green-dark);color:#042014}
+button.warn{background:var(--yellow);box-shadow:0 4px 0 #9f7918;color:#241902}
+button.small{padding:7px 11px;font-size:12px;border-radius:9px;min-height:34px;box-shadow:0 3px 0 #0004}
+button.iconbtn{padding:8px 11px;min-height:38px;display:inline-flex;align-items:center;gap:6px;font-size:12px}
+button:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+
+header{
+  max-width:1120px;margin:auto;padding:18px 20px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{font-weight:1000;letter-spacing:.09em;font-size:17px;cursor:pointer}
+.brand span{color:var(--red)}
+.tag{color:var(--muted);font-size:11px;letter-spacing:.08em}
+.head-actions{display:flex;gap:8px;align-items:center}
+
+main{max-width:1120px;margin:0 auto;padding:12px 20px 60px}
+.screen{display:none;animation:fadeUp .2s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hero{text-align:center;padding:26px 0 22px}
+.hero h1{
+  font-size:clamp(38px,7.5vw,76px);line-height:.98;
+  margin:16px 0 12px;letter-spacing:-.05em;
+}
+.hero h1 span{color:var(--red);text-shadow:0 5px 0 #762235}
+.hero p{color:var(--muted);max-width:540px;margin:0 auto 24px;font-size:16px}
+.crewline{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:18px auto 24px}
+
+.crew{
+  width:42px;height:52px;border-radius:19px 19px 13px 13px;
+  position:relative;display:inline-block;
+  border:3px solid #07101d;
+  box-shadow:inset -6px -4px 0 rgba(0,0,0,.22),inset 4px 3px 0 rgba(255,255,255,.16);
+  flex:none;
+}
+.crew::before{
+  content:"";position:absolute;width:26px;height:16px;right:-6px;top:11px;
+  border-radius:10px 10px 9px 9px;
+  background:linear-gradient(145deg,#e2f9ff,#59a9d2);
+  border:3px solid #07101d;
+  box-shadow:inset -3px -2px 0 rgba(0,0,0,.18),inset 3px 2px 0 rgba(255,255,255,.6);
+  z-index:2;
+}
+.crew::after{
+  content:"";position:absolute;width:12px;height:26px;left:-9px;top:14px;
+  border-radius:7px 0 0 7px;
+  background:inherit;border:3px solid #07101d;border-right:0;
+  box-shadow:inset -2px -3px 0 rgba(0,0,0,.25);
+}
+.crew .legs{
+  position:absolute;bottom:-7px;left:4px;right:4px;height:10px;
+  display:flex;justify-content:space-between;pointer-events:none;
+}
+.crew .legs i{
+  width:11px;height:10px;background:inherit;
+  border:3px solid #07101d;border-top:0;border-radius:0 0 6px 6px;
+}
+.crew.dead{opacity:.42;filter:grayscale(.7)}
+.crew.sm{transform:scale(.76);margin:-5px -3px}
+.crew.lg{transform:scale(1.35);margin:14px auto}
+.crew-btn{
+  background:transparent;box-shadow:none;padding:2px;min-height:auto;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.crew-btn:hover{transform:scale(1.08)!important;filter:brightness(1.1)}
+
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.panel{
+  background:linear-gradient(155deg,#14233d,#0d1729);
+  border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;
+  box-shadow:0 16px 42px rgba(0,0,0,.32);
+}
+.panel h2,.panel h3{margin:0 0 12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.field label{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+input,select,textarea{
+  background:#081326;color:#fff;border:1px solid #344968;
+  border-radius:11px;padding:11px 12px;min-width:0;width:100%;outline:none;min-height:44px;
+}
+textarea{min-height:110px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(88,216,255,.2)}
+
+.playerrow,.taskrow,.card{
+  background:#0b172a;border:1px solid #263a58;border-radius:14px;
+  padding:10px 12px;display:flex;align-items:center;gap:10px;
+}
+.playerrow input{flex:1}
+.taskrow input[type="checkbox"]{width:20px;height:20px;min-height:auto;flex:none;accent-color:var(--green);cursor:pointer}
+.taskrow input[type="text"]{flex:1}
+
+.colorgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:9px;margin:14px 0}
+.colorpick{
+  height:46px;min-height:46px;border:3px solid #081224;border-radius:12px;
+  padding:0;box-shadow:none;position:relative;
+}
+.colorpick.selected{border-color:#fff;outline:2px solid var(--cyan);transform:scale(1.06)}
+.colorpick:disabled{opacity:.22;cursor:not-allowed}
+.colorpick span{
+  position:absolute;bottom:2px;left:0;right:0;font-size:8px;font-weight:900;
+  color:#fff;text-shadow:0 1px 2px #000;letter-spacing:.02em;overflow:hidden;white-space:nowrap;
+}
+
+.playergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.playercard{
+  display:flex;align-items:center;gap:11px;background:#0a1628;
+  border:1px solid #2a3e5f;border-radius:15px;padding:12px 13px;
+  cursor:pointer;text-align:left;color:#fff;box-shadow:0 3px 0 #07101f;
+  letter-spacing:0;position:relative;
+}
+.playercard:hover:not(:disabled){border-color:var(--cyan);background:#10223e}
+.playercard.seen{border-color:#2c6e58}
+.playercard .badge-seen{
+  position:absolute;top:7px;right:8px;font-size:10px;font-weight:900;
+  color:var(--green);background:#103226;padding:2px 6px;border-radius:99px;
+}
+
+.rolebox{
+  text-align:center;padding:28px 20px;border-radius:18px;
+  background:#091426;border:2px solid var(--line);
+}
+.rolebox.imp{border-color:rgba(255,82,102,.55);background:radial-gradient(circle at 50% 0,rgba(255,82,102,.18),#091426 70%)}
+.rolebox.crewmate{border-color:rgba(85,224,161,.5);background:radial-gradient(circle at 50% 0,rgba(85,224,161,.16),#091426 70%)}
+.rolebox h2{font-size:38px;margin:10px 0 6px;letter-spacing:.03em}
+
+.task{
+  display:flex;align-items:center;gap:11px;padding:12px;
+  border:1px solid #2a3d5c;background:#0a1628;border-radius:12px;margin:8px 0;
+  cursor:pointer;transition:border-color .15s,background .15s;
+}
+.task:hover{border-color:#446494}
+.task input{width:20px;height:20px;min-height:auto;flex:none;accent-color:var(--green)}
+.task.done{background:#0b1e19;border-color:#255b46}
+.task.done span{text-decoration:line-through;color:#7f9c92}
+
+.pill{
+  font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;
+  background:#223655;color:#c3dcfa;letter-spacing:.06em;display:inline-block;
+}
+.pill.red{background:#471923;color:#ff8f9d}
+.pill.green{background:#123828;color:#72efb5}
+.pill.yellow{background:#423410;color:#ffe082}
+
+.progress{height:14px;background:#223552;border-radius:99px;overflow:hidden;border:1px solid #30496e}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#4fd7ff,#54e3a0);width:0;transition:width .3s ease}
+
+.notice{
+  border:1px solid #66532a;background:#2d240f;color:#ffe6a2;
+  padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45;
+}
+.alert-banner{
+  border:1px solid #2d6f54;background:#102b21;color:#9df5cb;
+  padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.alert-banner.imp{border-color:#7d2938;background:#321118;color:#ffadb8}
+
+.stat{font-size:28px;font-weight:950;line-height:1.1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font-size:12px;padding:9px 14px;min-height:38px}
+.divider{height:1px;background:#263956;margin:16px 0}
+
+.timer-box{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#091426;border:1px solid #304b73;border-radius:14px;
+  padding:12px 16px;margin:12px 0;
+}
+.timer-val{font-size:32px;font-weight:1000;font-variant-numeric:tabular-nums;color:var(--cyan)}
+.timer-val.urgent{color:var(--red);animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.modal{
+  position:fixed;inset:0;background:rgba(2,6,17,.88);backdrop-filter:blur(4px);
+  display:none;place-items:center;padding:16px;z-index:20;overflow-y:auto;
+}
+.modal.show{display:grid}
+.modalbox{
+  max-width:500px;width:100%;background:#13223a;border:1px solid #456080;
+  border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+.votegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:10px}
+.votegrid button{box-shadow:none;background:#1f3554;color:#fff;border:1px solid #344f75}
+.votegrid button:hover{background:#29466e;border-color:var(--cyan)}
+
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#152744;border:1px solid var(--cyan);color:#fff;
+  padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.2s;z-index:30;
+  box-shadow:0 8px 28px rgba(0,0,0,.45);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer{text-align:center;color:#7287a8;font-size:12px;padding:18px 20px 30px}
+
+@media(max-width:600px){
+  header{padding:14px}
+  .brand{font-size:15px}
+  main{padding:8px 14px 48px}
+  .panel{padding:15px}
+  .hero{padding-top:16px}
+  .actions button{width:100%}
+  .playergrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .timer-val{font-size:26px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" onclick="goHome()">🚀 AMONG <span>US</span> IRL<div class="tag">THE HOUSE GAME • PASS &amp; PLAY</div></div>
+  <div class="head-actions">
+    <button id="soundBtn" class="secondary iconbtn" onclick="toggleSound()" title="Toggle sound effects">🔊 SFX</button>
+    <button class="secondary small" onclick="goHome()">HOME</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="crewline" id="heroCrew"></div>
+      <h1>AMONG <span>US IRL</span></h1>
+      <p>One house. A crew full of secrets. Can you finish the tasks and spot the impostor before it's too late?</p>
+      <div class="actions">
+        <button id="resumeBtn" class="good hidden" onclick="show('game')">RESUME GAME</button>
+        <button onclick="show('setup')">NEW GAME SETUP</button>
+        <button class="secondary" onclick="show('players')">MANAGE PLAYERS</button>
+        <button class="secondary" onclick="show('tasks')">MANAGE TASKS</button>
+        <button class="secondary" onclick="onlineInfo()">ONLINE INFO</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row between">
+        <div>
+          <b>READY TO PLAY?</b>
+          <div class="muted" id="homeSummary">Pass-and-play • Single device • Color picker, timer &amp; SFX included</div>
+        </div>
+        <span class="pill">28 COLORS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYERS -->
+  <section id="players" class="screen">
+    <div class="row between">
+      <h2>👨‍🚀 Manage players <span id="playerTotalPill" class="pill" style="vertical-align:middle;margin-left:6px"></span></h2>
+      <div class="row">
+        <button class="secondary small" onclick="toggleBulkPlayers()">BULK ADD</button>
+        <button class="secondary small" onclick="resetPlayersDefault()">RESET DEFAULTS</button>
+        <button class="secondary small" onclick="show('home')">BACK</button>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="muted" style="margin-top:0">Tap any crewmate icon to change their color. Duplicate names are blocked.</p>
+      <div class="row">
+        <div class="field"><label>New player name</label><input id="newPlayer" placeholder="Enter a name" maxlength="24" onkeydown="if(event.key==='Enter')addPlayer()"></div>
+        <button onclick="addPlayer()" style="align-self:flex-end">ADD PLAYER</button>
+      </div>
+      <div id="bulkPlayerBox" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #263956">
+        <div class="field">
+          <label>Paste multiple players (one per line or comma-separated)</label>
+          <textarea id="bulkPlayers" placeholder="Omar&#10;Youssef&#10;Karim"></textarea>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="good small" onclick="addBulkPlayers()">ADD ALL PLAYERS</button>
+          <button class="secondary small" onclick="toggleBulkPlayers()">CLOSE</button>
+        </div>
+      </div>
+      <div id="playerList" class="grid two" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="tasks" class="screen">
+    <div class="row between">
+      <h2>🧰 Task library <span id="taskTotalPill" class="pill" style="vertical-align:middle;margin-left:6px"></span></h2>
+      <div class="row">
+        <button class="secondary small" onclick="toggleBulkTasks()">BULK ADD</button>
+        <button class="secondary small" onclick="resetTasksDefault()">RESET DEFAULTS</button>
+        <button class="secondary small" onclick="show('home')">BACK</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label>New task</label><input id="newTask" placeholder="e.g. 20 Jumping Jacks in Hallway" onkeydown="if(event.key==='Enter')addTask()"></div>
+        <button onclick="addTask()" style="align-self:flex-end">ADD TASK</button>
+      </div>
+      <div id="bulkTaskBox" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #263956">
+        <div class="field">
+          <label>Paste multiple tasks (one per line)</label>
+          <textarea id="bulkTasks" placeholder="10 Jumping Jacks&#10;Touch the Front Gate&#10;Make a Paper Airplane"></textarea>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="good small" onclick="addBulkTasks()">ADD ALL LINES</button>
+          <button class="secondary small" onclick="toggleBulkTasks()">CLOSE</button>
+        </div>
+      </div>
+      <div id="taskList" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="setup" class="screen">
+    <div class="row between">
+      <h2>⚙️ Game setup</h2>
+      <button class="secondary small" onclick="show('home')">BACK</button>
+    </div>
+    <div class="panel">
+      <div class="row between" style="margin-bottom:10px">
+        <b>Crew in lobby <span id="setupPlayerCount" class="pill" style="margin-left:6px"></span></b>
+        <button class="secondary small" onclick="show('players')">EDIT PLAYERS</button>
+      </div>
+      <div class="row" style="margin-bottom:16px">
+        <input id="setupNewPlayer" placeholder="Quick add a new player..." maxlength="24" style="flex:1" onkeydown="if(event.key==='Enter')addPlayerFromSetup()">
+        <button class="small" onclick="addPlayerFromSetup()">+ ADD</button>
+      </div>
+      <div class="divider"></div>
+      <div class="grid">
+        <div class="field">
+          <label>Number of impostors</label>
+          <select id="impostors">
+            <option value="1">1 Impostor</option>
+            <option value="2">2 Impostors</option>
+            <option value="3">3 Impostors</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tasks per crewmate</label>
+          <input id="taskCount" type="number" min="1" max="100" value="3">
+        </div>
+        <div class="field">
+          <label>Impostor fake tasks</label>
+          <input id="fakeCount" type="number" min="0" max="100" value="3">
+        </div>
+        <div class="field">
+          <label>Discussion timer (seconds)</label>
+          <input id="meetingSeconds" type="number" min="15" max="600" step="15" value="90">
+        </div>
+        <div class="field">
+          <label>Host dashboard PIN</label>
+          <input id="hostPin" type="password" value="2468" maxlength="12">
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row between">
+        <b>Available tasks for this game <span id="setupTaskCount" class="pill" style="margin-left:6px"></span></b>
+        <button class="secondary small" onclick="toggleAllTasks()">TOGGLE ALL</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input id="setupNewTask" placeholder="Quick add a new task..." style="flex:1" onkeydown="if(event.key==='Enter')addTaskFromSetup()">
+        <button class="small" onclick="addTaskFromSetup()">+ ADD</button>
+      </div>
+      <div id="setupTasks" style="margin-top:8px"></div>
+      <div class="divider"></div>
+      <div class="notice">
+        <b>Pass-and-play privacy:</b> Hand the device to one player at a time and make sure the previous player taps <b>HIDE &amp; CONTINUE</b> before passing it on. The Host Dashboard stays locked behind your PIN.
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="good" onclick="startGame()">START GAME</button>
+        <button class="secondary" onclick="reroll()">REROLL ROLES &amp; TASKS</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVATE REVEAL -->
+  <section id="reveal" class="screen">
+    <div class="panel" id="revealContent"></div>
+  </section>
+
+  <!-- ACTIVE GAME -->
+  <section id="game" class="screen">
+    <div class="row between">
+      <h2>🛰️ Game in progress</h2>
+      <button class="secondary small" onclick="hostLogin()">🛡️ HOST DASHBOARD</button>
+    </div>
+    <div class="panel">
+      <div class="row between" style="margin-bottom:6px">
+        <h3 style="margin:0">Who are you?</h3>
+        <span class="pill" id="seenProgress">0/0 viewed</span>
+      </div>
+      <p class="muted" style="margin-top:0">Tap your crewmate to check your secret role and check off tasks privately.</p>
+      <div id="revealPlayers" class="playergrid"></div>
+    </div>
+    <div class="row">
+      <button class="warn" onclick="startDiscussionMeeting('Emergency Meeting')">🚨 EMERGENCY MEETING</button>
+      <button class="danger" onclick="report()">📣 REPORT ELIMINATION</button>
+    </div>
+  </section>
+
+  <!-- HOST DASHBOARD -->
+  <section id="host" class="screen">
+    <div class="row between">
+      <h2>🛡️ Game Master</h2>
+      <button class="secondary small" onclick="show('game')">BACK TO GAME</button>
+    </div>
+    <div class="panel">
+      <div class="tabs">
+        <button id="tab-overview" onclick="hostTab('overview')">OVERVIEW</button>
+        <button id="tab-players" class="secondary" onclick="hostTab('players')">PLAYERS &amp; TASKS</button>
+        <button id="tab-meetings" class="secondary" onclick="hostTab('meetings')">MEETINGS &amp; LOG</button>
+      </div>
+      <div id="hostContent"></div>
+    </div>
+  </section>
+
+  <!-- VICTORY -->
+  <section id="victory" class="screen">
+    <div class="hero">
+      <div class="crewline" id="winnerCrew"></div>
+      <h1 id="winnerTitle">CREWMATES WIN</h1>
+      <p id="winnerStats"></p>
+      <div id="winnerReveal" class="panel" style="max-width:680px;margin:0 auto 22px;text-align:left"></div>
+      <div class="actions">
+        <button onclick="resetGame()">NEW GAME</button>
+        <button class="secondary" onclick="playSameCrew()">REMATCH (REROLL)</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="footer">AMONG US IRL • Local pass-and-play edition</div>
+<div id="modal" class="modal"><div class="modalbox" id="modalContent"></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const palette = [
+  ['Red','#e94350'],['Blue','#2865d7'],['Cyan','#36c5d9'],['Green','#36a85a'],
+  ['Pink','#f28dbb'],['Orange','#f18a35'],['Yellow','#f3d84a'],['Black','#303746'],
+  ['White','#e8edf4'],['Purple','#8a55c8'],['Brown','#80533e'],['Lime','#8bcf45'],
+  ['Maroon','#8d3447'],['Rose','#e85b83'],['Banana','#f6e28a'],['Gray','#8c9aa9'],
+  ['Tan','#c69b72'],['Coral','#ff765e'],['Mint','#72d6b2'],['Lavender','#b8a1e8'],
+  ['Navy','#273b75'],['Olive','#8b963b'],['Peach','#ffbd9b'],['Turquoise','#28b7a9'],
+  ['Gold','#c99a2e'],['Sky','#75bdf1'],['Magenta','#d44dba'],['Ice','#b7e7ed']
+];
+
+const defaultNames = ['Bouchee','Doula','Misho','Shiko','Smiley','Ba2f','Olomon','Mado','Mezo','Bunky','G Dog','Siso'];
+const defaultTasks = [
+  'Crossbar Challenge',
+  'Sort Bottles – Remove All Bottles Twice & Put Back',
+  'Make 3 Baskets',
+  '20 Pushups – Fortuner',
+  '30 Situps – Be Regoula',
+  'Blue Kotchena – Living Room TV',
+  'Dark Blue Kotchena – Sofra',
+  'Black Kotchena – Sofra Behind Table',
+  'Red – Bathroom',
+  'CBI – Table Under Stairs',
+  'Rearrange Chairs – Outside (Move Them to Goal and Back)',
+  'Stay Outside for 2 Mins by the Cars',
+  '30 Ping Pong Bounces',
+  '3 Laps at the Saneya'
+];
+
+let players = JSON.parse(localStorage.players || 'null') || defaultNames.map((name,i) => ({name, color:i}));
+let tasks = JSON.parse(localStorage.tasks || 'null') || defaultTasks.map((name,i) => ({name, enabled:true, id:i}));
+let game = JSON.parse(localStorage.game || 'null');
+let soundOn = localStorage.soundOn !== 'false';
+let current = null;
+let hostView = 'overview';
+let timerInterval = null;
+
+let audioCtx = null;
+function ctx(){
+  if(!soundOn) return null;
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, dur=0.12, type='sine', vol=0.12, delay=0){
+  const c = ctx(); if(!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, c.currentTime + delay);
+  g.gain.setValueAtTime(0.0001, c.currentTime + delay);
+  g.gain.exponentialRampToValueAtTime(vol, c.currentTime + delay + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + delay + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(c.currentTime + delay); o.stop(c.currentTime + delay + dur + 0.02);
+}
+const sfx = {
+  click(){ tone(520, 0.06, 'triangle', 0.07); },
+  task(){ tone(660, 0.09, 'sine', 0.11); tone(990, 0.14, 'sine', 0.11, 0.08); },
+  crew(){ tone(392, 0.16, 'triangle', 0.11); tone(523.25, 0.24, 'triangle', 0.11, 0.13); },
+  imp(){ tone(196, 0.24, 'sawtooth', 0.09); tone(155.56, 0.42, 'sawtooth', 0.1, 0.18); },
+  alarm(){
+    for(let i=0;i<2;i++){
+      tone(580, 0.18, 'sawtooth', 0.1, i*0.32);
+      tone(420, 0.18, 'sawtooth', 0.1, i*0.32 + 0.15);
+    }
+  },
+  vote(){ tone(440, 0.07, 'square', 0.06); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.18,'triangle',0.1,i*0.1)); }
+};
+function toggleSound(){
+  soundOn = !soundOn;
+  localStorage.soundOn = soundOn;
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊 SFX' : '🔇 MUTED';
+  if(soundOn) sfx.click();
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove('show'), 2300);
+}
+
+function save(){
+  localStorage.players = JSON.stringify(players);
+  localStorage.tasks = JSON.stringify(tasks);
+  if(game) localStorage.game = JSON.stringify(game);
+  else delete localStorage.game;
+  updateHomeUI();
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function crew(color, cls=''){
+  const c = palette[color]?.[1] || '#e94350';
+  return `<i class="crew ${cls}" style="background:${c}"><span class="legs"><i></i><i></i></span></i>`;
+}
+function shuffle(a){
+  const b = [...a];
+  for(let i=b.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [b[i],b[j]] = [b[j],b[i]];
+  }
+  return b;
+}
+function stopTimer(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+}
+function show(id){
+  stopTimer();
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id === 'home') updateHomeUI();
+  if(id === 'players') renderPlayers();
+  if(id === 'tasks') renderTasks();
+  if(id === 'setup') renderSetup();
+  if(id === 'game') renderGame();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function goHome(){ sfx.click(); show('home'); }
+
+function updateHomeUI(){
+  const active = Boolean(game && game.started && !game.winner);
+  document.getElementById('resumeBtn').classList.toggle('hidden', !active);
+  document.getElementById('homeSummary').textContent =
+    `${players.length} players • ${tasks.filter(t=>t.enabled).length} active tasks • Pass-and-play with color picker, timer & SFX`;
+}
+
+function nextFreeColor(){
+  const used = new Set(players.map(p => p.color));
+  const free = palette.findIndex((_,i) => !used.has(i));
+  return free === -1 ? players.length % palette.length : free;
+}
+function renderPlayers(){
+  const pill = document.getElementById('playerTotalPill');
+  if(pill) pill.textContent = `${players.length} total`;
+  document.getElementById('playerList').innerHTML = players.map((p,i) => `
+    <div class="playerrow">
+      <button class="crew-btn" onclick="openColorPicker(${i})" title="Change color (${esc(palette[p.color]?.[0]||'Color')})">${crew(p.color,'sm')}</button>
+      <div style="flex:1;min-width:0">
+        <input value="${esc(p.name)}" onchange="renamePlayer(${i},this.value)">
+        <div class="muted" style="font-size:11px;margin-top:3px">Color: <b>${esc(palette[p.color]?.[0]||'Red')}</b> (tap icon to change)</div>
+      </div>
+      <button class="danger small" onclick="removePlayer(${i})" title="Remove player">✕</button>
+    </div>
+  `).join('') + `<div class="muted" style="grid-column:1/-1;font-size:13px">Total players: <b>${players.length}</b> • Colors stay unique across the lobby.</div>`;
+}
+function renamePlayer(i, val){
+  const n = val.trim();
+  if(!n){ renderPlayers(); return; }
+  if(players.some((p,idx) => idx !== i && p.name.toLowerCase() === n.toLowerCase())){
+    toast('That name is already taken.');
+    renderPlayers(); return;
+  }
+  players[i].name = n; save();
+}
+function addPlayer(){
+  const input = document.getElementById('newPlayer');
+  const n = input.value.trim();
+  if(!n) return;
+  if(players.some(p => p.name.toLowerCase() === n.toLowerCase())){
+    toast('That name is already in the lobby.'); return;
+  }
+  players.push({name:n, color:nextFreeColor()});
+  input.value = ''; sfx.click(); save(); renderPlayers();
+  toast(`Added player: ${n}`);
+}
+function toggleBulkPlayers(){
+  const box = document.getElementById('bulkPlayerBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  if(box.style.display === 'block') document.getElementById('bulkPlayers').focus();
+}
+function addBulkPlayers(){
+  const area = document.getElementById('bulkPlayers');
+  const names = area.value.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
+  if(!names.length){ toast('Enter at least one player name.'); return; }
+  let added = 0, skipped = 0;
+  names.forEach(n => {
+    if(players.some(p => p.name.toLowerCase() === n.toLowerCase())){ skipped++; return; }
+    players.push({name:n.slice(0,24), color:nextFreeColor()});
+    added++;
+  });
+  area.value = ''; sfx.click(); save(); renderPlayers();
+  toast(`Added ${added} player${added===1?'':'s'}${skipped?` (${skipped} duplicate${skipped===1?'':'s'} skipped)`:''}!`);
+}
+function addPlayerFromSetup(){
+  const input = document.getElementById('setupNewPlayer');
+  const n = input.value.trim();
+  if(!n) return;
+  if(players.some(p => p.name.toLowerCase() === n.toLowerCase())){
+    toast('That name is already in the lobby.'); return;
+  }
+  players.push({name:n, color:nextFreeColor()});
+  input.value = ''; sfx.click(); save();
+  const pCount = document.getElementById('setupPlayerCount');
+  if(pCount) pCount.textContent = `${players.length} players`;
+  toast(`Added player: ${n}`);
+}
+function removePlayer(i){
+  players.splice(i,1); sfx.click(); save(); renderPlayers();
+}
+function resetPlayersDefault(){
+  if(!confirm('Reset player list back to the original 12 players?')) return;
+  players = defaultNames.map((name,i) => ({name, color:i}));
+  sfx.click(); save(); renderPlayers(); toast('Players reset.');
+}
+function openColorPicker(i){
+  sfx.click();
+  const used = new Set(players.filter((_,idx)=>idx!==i).map(p=>p.color));
+  openModal(`
+    <div class="row between">
+      <h2 style="margin:0">Pick color for ${esc(players[i].name)}</h2>
+      <button class="secondary small" onclick="closeModal()">✕</button>
+    </div>
+    <p class="muted" style="margin:6px 0 0">Taken colors are dimmed so every crewmate stands out.</p>
+    <div class="colorgrid">
+      ${palette.map(([name,hex],ci) => `
+        <button class="colorpick ${players[i].color===ci?'selected':''}"
+          style="background:${hex}"
+          ${used.has(ci)?'disabled title="Already taken"':''}
+          onclick="setPlayerColor(${i},${ci})">
+          <span>${esc(name)}</span>
+        </button>
+      `).join('')}
+    </div>
+    <button class="secondary" style="width:100%" onclick="closeModal()">DONE</button>
+  `);
+}
+function setPlayerColor(i, ci){
+  players[i].color = ci; sfx.click(); save(); renderPlayers(); closeModal();
+  toast(`${players[i].name} is now ${palette[ci][0]}!`);
+}
+
+function renderTasks(){
+  const pill = document.getElementById('taskTotalPill');
+  if(pill) pill.textContent = `${tasks.length} total`;
+  document.getElementById('taskList').innerHTML = tasks.map((t,i) => `
+    <div class="taskrow" style="margin:7px 0">
+      <input type="checkbox" ${t.enabled?'checked':''} onchange="tasks[${i}].enabled=this.checked;save()">
+      <input type="text" value="${esc(t.name)}" onchange="tasks[${i}].name=this.value.trim()||tasks[${i}].name;save()">
+      <button class="danger small" onclick="tasks.splice(${i},1);sfx.click();save();renderTasks()">✕</button>
+    </div>
+  `).join('');
+}
+function addTask(){
+  const input = document.getElementById('newTask');
+  const n = input.value.trim();
+  if(!n) return;
+  tasks.push({name:n, enabled:true, id:Date.now()});
+  input.value = ''; sfx.click(); save(); renderTasks();
+  toast(`Added: ${n}`);
+}
+function toggleBulkTasks(){
+  const box = document.getElementById('bulkTaskBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  if(box.style.display === 'block') document.getElementById('bulkTasks').focus();
+}
+function addBulkTasks(){
+  const area = document.getElementById('bulkTasks');
+  const lines = area.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if(!lines.length){ toast('Type at least one task per line.'); return; }
+  const now = Date.now();
+  lines.forEach((name, idx) => tasks.push({name, enabled:true, id:now + idx}));
+  area.value = ''; sfx.click(); save(); renderTasks();
+  toast(`Added ${lines.length} task${lines.length>1?'s':''}!`);
+}
+function addTaskFromSetup(){
+  const input = document.getElementById('setupNewTask');
+  const n = input.value.trim();
+  if(!n) return;
+  const checked = new Set([...document.querySelectorAll('[data-task]:checked')].map(x => +x.dataset.task));
+  tasks.push({name:n, enabled:true, id:Date.now()});
+  checked.add(tasks.length - 1);
+  input.value = ''; sfx.click(); save();
+  renderSetup();
+  [...document.querySelectorAll('[data-task]')].forEach(x => { x.checked = checked.has(+x.dataset.task); });
+  updateSetupTaskCount();
+  toast(`Added to setup: ${n}`);
+}
+function resetTasksDefault(){
+  if(!confirm('Reset task library back to the original 14 tasks?')) return;
+  tasks = defaultTasks.map((name,i) => ({name, enabled:true, id:i}));
+  sfx.click(); save(); renderTasks(); toast('Tasks reset.');
+}
+
+function renderSetup(){
+  const pCount = document.getElementById('setupPlayerCount');
+  if(pCount) pCount.textContent = `${players.length} players`;
+  document.getElementById('setupTasks').innerHTML = tasks.map((t,i) => `
+    <label class="task">
+      <input type="checkbox" data-task="${i}" ${t.enabled?'checked':''} onchange="updateSetupTaskCount()">
+      <span>${esc(t.name)}</span>
+    </label>
+  `).join('');
+  updateSetupTaskCount();
+}
+function updateSetupTaskCount(){
+  const checked = document.querySelectorAll('[data-task]:checked').length;
+  document.getElementById('setupTaskCount').textContent = `${checked} selected`;
+}
+function toggleAllTasks(){
+  const boxes = [...document.querySelectorAll('[data-task]')];
+  const all = boxes.every(x => x.checked);
+  boxes.forEach(x => x.checked = !all);
+  sfx.click(); updateSetupTaskCount();
+}
+function assign(){
+  const n = Math.max(1, Math.min(+document.getElementById('impostors').value, players.length - 1));
+  const active = [...document.querySelectorAll('[data-task]:checked')].map(x => tasks[+x.dataset.task]).filter(Boolean);
+  if(players.length < 3) throw Error('Add at least 3 players.');
+  if(!active.length) throw Error('Enable at least one task.');
+  const ids = shuffle(players.map((_,i) => i));
+  const imps = new Set(ids.slice(0, n));
+  const count = Math.max(0, +document.getElementById('taskCount').value || 0);
+  const fake = Math.max(0, +document.getElementById('fakeCount').value || 0);
+  const meetingSeconds = Math.max(15, +document.getElementById('meetingSeconds').value || 90);
+  game = {
+    pin: document.getElementById('hostPin').value || '2468',
+    meetingSeconds,
+    players: players.map((p,i) => ({
+      name: p.name, color: p.color,
+      role: imps.has(i) ? 'IMPOSTOR' : 'CREWMATE',
+      alive: true, seen: false,
+      tasks: shuffle(active).slice(0, Math.min(count, active.length)).map((t,j) => ({name:t.name, done:false, id:j})),
+      fakeTasks: imps.has(i) ? shuffle(active).slice(0, Math.min(fake, active.length)).map((t,j) => ({name:t.name, done:false, id:j})) : []
+    })),
+    started: true, meetings: [], reports: [], winner: null, created: Date.now()
+  };
+  save();
+}
+function startGame(){
+  try{
+    assign(); sfx.crew(); show('game'); toast('New round started! Pass the device.');
+  }catch(e){ alert(e.message); }
+}
+function reroll(){
+  if(!game){ toast('Start a game first.'); return; }
+  try{
+    assign(); sfx.click(); show('game'); toast('Roles & tasks rerolled!');
+  }catch(e){ alert(e.message); }
+}
+function playSameCrew(){
+  try{
+    const impCount = game ? game.players.filter(p=>p.role==='IMPOSTOR').length : 1;
+    const tCount = game ? (game.players.find(p=>p.role==='CREWMATE')?.tasks.length || 3) : 3;
+    const fCount = game ? (game.players.find(p=>p.role==='IMPOSTOR')?.fakeTasks.length || 3) : 3;
+    const active = tasks.filter(t=>t.enabled);
+    if(players.length < 3 || !active.length){ show('setup'); return; }
+    const ids = shuffle(players.map((_,i)=>i));
+    const imps = new Set(ids.slice(0, Math.min(impCount, players.length-1)));
+    game = {
+      pin: game?.pin || '2468',
+      meetingSeconds: game?.meetingSeconds || 90,
+      players: players.map((p,i) => ({
+        name: p.name, color: p.color,
+        role: imps.has(i) ? 'IMPOSTOR' : 'CREWMATE',
+        alive: true, seen: false,
+        tasks: shuffle(active).slice(0, Math.min(tCount, active.length)).map((t,j)=>({name:t.name,done:false,id:j})),
+        fakeTasks: imps.has(i) ? shuffle(active).slice(0, Math.min(fCount, active.length)).map((t,j)=>({name:t.name,done:false,id:j})) : []
+      })),
+      started: true, meetings: [], reports: [], winner: null, created: Date.now()
+    };
+    save(); sfx.crew(); show('game'); toast('Rematch started!');
+  }catch(e){ show('setup'); }
+}
+
+function renderGame(){
+  if(!game){ show('setup'); return; }
+  const living = game.players.filter(p => p.alive);
+  const seenCount = living.filter(p => p.seen).length;
+  document.getElementById('seenProgress').textContent = `${seenCount}/${living.length} viewed`;
+  document.getElementById('revealPlayers').innerHTML = game.players.map((p,i) => `
+    <button class="playercard ${p.alive && p.seen ? 'seen' : ''}" ${!p.alive?'disabled':''} onclick="choosePlayer(${i})">
+      ${p.alive && p.seen ? '<span class="badge-seen">✓ SEEN</span>' : ''}
+      ${crew(p.color, p.alive ? 'sm' : 'sm dead')}
+      <span>
+        <b>${esc(p.name)}</b><br>
+        <small class="muted">${p.alive ? 'Tap to open' : 'ELIMINATED'}</small>
+      </span>
+    </button>
+  `).join('');
+}
+function choosePlayer(i){
+  sfx.click();
+  current = i;
+  const p = game.players[i];
+  document.getElementById('revealContent').innerHTML = `
+    <div style="text-align:center;padding:18px 8px">
+      ${crew(p.color,'lg')}
+      <h2 style="margin-top:20px;font-size:28px">Hey, ${esc(p.name)}!</h2>
+      <p class="muted" style="max-width:340px;margin:0 auto 22px">Make sure nobody else is peeking at the screen before you reveal your role and tasks.</p>
+      <div class="actions">
+        <button onclick="revealRole()">REVEAL MY IDENTITY</button>
+        <button class="secondary" onclick="show('game')">NOT ${esc(p.name).toUpperCase()}</button>
+      </div>
+    </div>
+  `;
+  show('reveal');
+}
+function revealRole(skipSound=false){
+  const p = game.players[current];
+  const isImp = p.role === 'IMPOSTOR';
+  if(!p.seen){ p.seen = true; save(); }
+  if(!skipSound) isImp ? sfx.imp() : sfx.crew();
+  const list = isImp ? p.fakeTasks : p.tasks;
+  const mates = isImp ? game.players.filter((x,i) => x.role === 'IMPOSTOR' && i !== current) : [];
+  document.getElementById('revealContent').innerHTML = `
+    <div class="rolebox ${isImp?'imp':'crewmate'}">
+      ${crew(p.color,'lg')}
+      <div style="margin-top:16px"><span class="pill ${isImp?'red':'green'}">${isImp?'YOUR SECRET ROLE':'YOUR ROLE'}</span></div>
+      <h2 style="color:${isImp?'#ff6475':'#5de0a5'}">${p.role}</h2>
+      <p class="muted" style="margin:0">${isImp?'Blend in, fake your tasks, and eliminate without getting caught.':'Finish your real tasks and find the impostors.'}</p>
+    </div>
+    ${isImp && mates.length ? `
+      <div class="panel" style="background:#1c1120;border-color:#612736">
+        <b>Fellow impostor${mates.length>1?'s':''}</b>
+        <div class="row" style="margin-top:10px;gap:14px">
+          ${mates.map(m => `<span class="row" style="gap:6px">${crew(m.color,'sm')}<b>${esc(m.name)}</b></span>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+    <div class="panel">
+      <h3>${isImp?'Your fake cover tasks':'Your assigned tasks'}</h3>
+      ${list.length ? list.map((t,j) => `
+        <label class="task ${t.done?'done':''}">
+          <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${current},${j},${isImp})">
+          <span>${esc(t.name)}</span>
+        </label>
+      `).join('') : '<p class="muted">No tasks assigned. Keep your eyes open.</p>'}
+    </div>
+    ${isImp ? '<div class="notice"><b>IMPOSTOR TIP:</b> Checking off fake tasks only helps you keep track of your cover story—it does not advance the crew progress bar.</div>' : ''}
+    <div class="actions" style="margin-top:18px">
+      <button class="good" onclick="hideReveal()">HIDE &amp; CONTINUE</button>
+    </div>
+  `;
+}
+function toggleTask(i,j,fake){
+  const a = fake ? game.players[i].fakeTasks : game.players[i].tasks;
+  a[j].done = !a[j].done;
+  if(a[j].done) sfx.task(); else sfx.click();
+  save(); revealRole(true);
+}
+function hideReveal(){
+  sfx.click(); current = null;
+  document.getElementById('revealContent').innerHTML = '';
+  show('game');
+}
+
+function hostLogin(){
+  sfx.click();
+  openModal(`
+    <h2>🛡️ Host access</h2>
+    <p class="muted">Enter the Game Master PIN to inspect roles, progress, and logs.</p>
+    <input id="pinEntry" type="password" placeholder="Host PIN" onkeydown="if(event.key==='Enter')checkPin()">
+    <div class="row" style="margin-top:14px">
+      <button onclick="checkPin()">UNLOCK</button>
+      <button class="secondary" onclick="closeModal()">CANCEL</button>
+    </div>
+  `);
+  setTimeout(()=>document.getElementById('pinEntry')?.focus(), 50);
+}
+function checkPin(){
+  if(document.getElementById('pinEntry').value === game.pin){
+    sfx.click(); closeModal(); show('host'); hostTab('overview');
+  } else {
+    toast('Incorrect PIN.');
+  }
+}
+function hostTab(t){
+  hostView = t;
+  ['overview','players','meetings'].forEach(k => {
+    const b = document.getElementById('tab-'+k);
+    if(b) b.className = k===t ? '' : 'secondary';
+  });
+  const el = document.getElementById('hostContent');
+  const living = game.players.filter(p => p.alive);
+  const liveImps = living.filter(p => p.role === 'IMPOSTOR').length;
+  const liveCrew = living.filter(p => p.role === 'CREWMATE').length;
+  const real = game.players.flatMap(p => p.role === 'CREWMATE' ? p.tasks : []);
+  const done = real.filter(x => x.done).length;
+  const percent = real.length ? Math.round(done / real.length * 100) : 0;
+
+  let banner = '';
+  if(real.length > 0 && done === real.length){
+    banner = `<div class="alert-banner"><span>✅ <b>All crewmate tasks are complete (100%)!</b> Crewmates have met their win condition.</span><button class="good small" onclick="endGame('CREWMATES')">DECLARE WIN</button></div>`;
+  } else if(liveImps === 0){
+    banner = `<div class="alert-banner"><span>🎉 <b>No impostors left alive!</b> Crewmates win.</span><button class="good small" onclick="endGame('CREWMATES')">DECLARE WIN</button></div>`;
+  } else if(liveImps >= liveCrew){
+    banner = `<div class="alert-banner imp"><span>☠️ <b>Impostors equal or outnumber crewmates (${liveImps} vs ${liveCrew})!</b></span><button class="danger small" onclick="endGame('IMPOSTORS')">DECLARE WIN</button></div>`;
+  }
+
+  if(t === 'overview'){
+    el.innerHTML = `
+      ${banner}
+      <div class="grid">
+        <div class="card"><div><div class="muted" style="font-size:12px">ALIVE</div><div class="stat">${living.length}/${game.players.length}</div></div></div>
+        <div class="card"><div><div class="muted" style="font-size:12px">IMPOSTORS ALIVE</div><div class="stat" style="color:var(--red)">${liveImps}</div></div></div>
+        <div class="card"><div><div class="muted" style="font-size:12px">CREW TASKS</div><div class="stat" style="color:var(--green)">${done}/${real.length}</div></div></div>
+      </div>
+      <p style="margin:16px 0 8px"><b>CREWMATE TASK PROGRESS • ${percent}%</b></p>
+      <div class="progress"><i style="width:${percent}%"></i></div>
+      <div class="row" style="margin-top:20px">
+        <button class="good" onclick="endGame('CREWMATES')">CREWMATES WIN</button>
+        <button class="danger" onclick="endGame('IMPOSTORS')">IMPOSTORS WIN</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:10px">Fake impostor tasks are excluded from the progress bar.</p>
+    `;
+  } else if(t === 'players'){
+    el.innerHTML = game.players.map((p,i) => `
+      <div class="taskrow" style="margin:8px 0;align-items:flex-start">
+        ${crew(p.color, p.alive ? 'sm' : 'sm dead')}
+        <div style="flex:1;min-width:0">
+          <div><b>${esc(p.name)}</b> <span class="pill ${p.role==='IMPOSTOR'?'red':'green'}">${p.role}</span> ${p.alive?'':'<span class="pill yellow">ELIMINATED</span>'}</div>
+          <div style="margin-top:6px">
+            ${(p.role==='IMPOSTOR'?p.fakeTasks:p.tasks).map(x => `<div style="font-size:12px;color:${x.done?'#89e7be':'#9fb2ce'}">${x.done?'☑':'◻'} ${esc(x.name)} ${p.role==='IMPOSTOR'?'<i>(fake)</i>':''}</div>`).join('')}
+          </div>
+        </div>
+        <button class="small ${p.alive?'danger':'secondary'}" onclick="game.players[${i}].alive=!game.players[${i}].alive;sfx.click();save();hostTab('players')">${p.alive?'ELIMINATE':'REVIVE'}</button>
+      </div>
+    `).join('');
+  } else {
+    el.innerHTML = `
+      <h3>Meetings &amp; Reports</h3>
+      <p class="muted">Run a timed discussion and collect secret votes on this device.</p>
+      <div class="row" style="margin-bottom:14px">
+        <button class="warn" onclick="startDiscussionMeeting('Host Meeting')">START TIMED MEETING</button>
+        <button class="secondary" onclick="startVoting()">SKIP TO VOTING</button>
+      </div>
+      <div class="divider"></div>
+      <h4>History</h4>
+      ${(game.meetings||[]).length ? game.meetings.map((m,i) => `
+        <div class="card" style="margin:8px 0">
+          <div>
+            <b>Meeting ${i+1}</b> • <span class="pill">${esc(m.result)}</span>
+            ${m.reason ? `<div class="muted" style="font-size:12px">${esc(m.reason)}</div>` : ''}
+          </div>
+        </div>
+      `).join('') : '<p class="muted">No meetings yet.</p>'}
+      ${(game.reports||[]).length ? `
+        <div class="divider"></div>
+        <h4>Elimination Reports</h4>
+        ${game.reports.map(r => `<p class="muted" style="font-size:13px;margin:4px 0">• ${esc(r.name)} reported (${new Date(r.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})})</p>`).join('')}
+      ` : ''}
+    `;
+  }
+}
+
+function startDiscussionMeeting(reason='Emergency Meeting'){
+  sfx.alarm();
+  let remaining = game.meetingSeconds || 90;
+  let paused = false;
+  function fmt(s){
+    const m = Math.floor(s/60), sec = s%60;
+    return `${m}:${String(sec).padStart(2,'0')}`;
+  }
+  function paintTimer(){
+    const el = document.getElementById('discTimer');
+    if(!el) return;
+    el.textContent = fmt(remaining);
+    el.classList.toggle('urgent', remaining <= 15);
+  }
+  openModal(`
+    <h2 style="margin-top:0">🚨 ${esc(reason)}</h2>
+    <p class="muted">Gather everyone to discuss. When ready, start secret pass-and-play voting.</p>
+    <div class="timer-box">
+      <div>
+        <div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.08em">DISCUSSION TIME</div>
+        <div id="discTimer" class="timer-val">${fmt(remaining)}</div>
+      </div>
+      <div class="row">
+        <button class="secondary small" id="pauseTimerBtn" onclick="window._togglePause()">PAUSE</button>
+        <button class="secondary small" onclick="window._addTime()">+30s</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="good" style="flex:1" onclick="stopTimer();startVoting('${esc(reason)}')">PROCEED TO VOTING</button>
+      <button class="secondary" onclick="stopTimer();closeModal()">CANCEL</button>
+    </div>
+  `);
+  stopTimer();
+  window._togglePause = () => {
+    paused = !paused;
+    document.getElementById('pauseTimerBtn').textContent = paused ? 'RESUME' : 'PAUSE';
+  };
+  window._addTime = () => { remaining += 30; paintTimer(); sfx.click(); };
+  timerInterval = setInterval(() => {
+    if(paused) return;
+    remaining--;
+    if(remaining <= 0){
+      remaining = 0; paintTimer(); stopTimer(); sfx.alarm();
+      toast("Time's up! Start voting.");
+      return;
+    }
+    paintTimer();
+  }, 1000);
+}
+
+function startVoting(reason='Emergency Meeting'){
+  const alive = game.players.map((p,i)=>({...p,i})).filter(p=>p.alive);
+  if(alive.length < 2){ toast('Not enough living players.'); return; }
+  let voter = 0;
+  const votes = {};
+  function draw(){
+    const v = alive[voter];
+    openModal(`
+      <h2 style="margin-top:0">🗳️ Secret Vote</h2>
+      <p class="muted">Pass the device to <b>${esc(v.name)}</b>. Votes remain hidden until everyone votes.</p>
+      <div class="row" style="margin:10px 0">${crew(v.color,'sm')}<b>${esc(v.name)}, who are you voting for?</b></div>
+      <div class="votegrid">
+        ${alive.filter(x => x.i !== v.i).map(x => `<button onclick="castVote(${v.i},${x.i})">${esc(x.name)}</button>`).join('')}
+        <button class="secondary" onclick="castVote(${v.i},'skip')">SKIP VOTE</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:14px">Voter ${voter+1} of ${alive.length}</p>
+    `);
+  }
+  window.castVote = (from, to) => {
+    sfx.vote();
+    votes[from] = to;
+    voter++;
+    if(voter < alive.length){ draw(); return; }
+    const counts = {};
+    Object.values(votes).forEach(x => counts[x] = (counts[x]||0) + 1);
+    const max = Math.max(...Object.values(counts));
+    const winners = Object.keys(counts).filter(x => counts[x] === max);
+    const isTie = winners.length > 1;
+    const isSkip = !isTie && winners[0] === 'skip';
+    const result = isTie ? 'TIE' : isSkip ? 'SKIPPED' : game.players[+winners[0]].name;
+    game.meetings.push({votes, result, reason, time:Date.now()});
+    save();
+    openModal(`
+      <h2 style="margin-top:0">📊 Voting Results</h2>
+      <div style="margin:12px 0">
+        ${Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `
+          <div class="row between" style="padding:7px 10px;background:#0a1628;border-radius:10px;margin:6px 0">
+            <b>${k==='skip'?'Skip Vote':esc(game.players[+k].name)}</b>
+            <span class="pill">${n} vote${n>1?'s':''}</span>
+          </div>
+        `).join('')}
+      </div>
+      <h3 style="margin:12px 0">${isTie ? 'It is a tie! No one ejected.' : isSkip ? 'Skipped! No one ejected.' : `${esc(result)} received the most votes.`}</h3>
+      <div class="row" style="margin-top:14px">
+        ${!isTie && !isSkip ? `<button class="danger" onclick="ejectPlayer(${+winners[0]})">EJECT ${esc(result).toUpperCase()}</button>` : ''}
+        <button class="secondary" onclick="closeModal();if(document.getElementById('host').classList.contains('active'))hostTab('overview');else renderGame()">CONTINUE</button>
+      </div>
+    `);
+  };
+  draw();
+}
+function ejectPlayer(idx){
+  game.players[idx].alive = false;
+  sfx.imp(); save(); closeModal();
+  toast(`${game.players[idx].name} was ejected.`);
+  if(document.getElementById('host').classList.contains('active')) hostTab('overview');
+  else renderGame();
+}
+
+function report(){
+  sfx.click();
+  const alive = game.players.map((p,i)=>({...p,i})).filter(p=>p.alive);
+  openModal(`
+    <h2 style="margin-top:0">📣 Report Elimination</h2>
+    <p class="muted">Select the player who was found eliminated. This logs the report for the Host and launches a meeting.</p>
+    <div class="votegrid">
+      ${alive.map(p => `<button onclick="confirmReport(${p.i})">${esc(p.name)}</button>`).join('')}
+    </div>
+    <button class="secondary" style="width:100%;margin-top:14px" onclick="closeModal()">CANCEL</button>
+  `);
+}
+function confirmReport(idx){
+  if(!game.reports) game.reports = [];
+  game.reports.push({name:game.players[idx].name, time:Date.now()});
+  save();
+  startDiscussionMeeting(`Body Reported: ${game.players[idx].name}`);
+}
+
+function endGame(team){
+  game.winner = team; save(); sfx.win();
+  const imps = game.players.filter(p => p.role === 'IMPOSTOR');
+  const realTasks = game.players.flatMap(p => p.role === 'CREWMATE' ? p.tasks : []);
+  document.getElementById('winnerTitle').textContent = team + ' WIN';
+  document.getElementById('winnerTitle').style.color = team === 'CREWMATES' ? 'var(--green)' : 'var(--red)';
+  document.getElementById('winnerStats').textContent =
+    `${imps.length} impostor(s) • ${game.players.filter(p=>!p.alive).length} eliminations • ${realTasks.filter(t=>t.done).length}/${realTasks.length} real tasks completed`;
+  document.getElementById('winnerCrew').innerHTML =
+    game.players.filter(p => p.role === (team==='CREWMATES'?'CREWMATE':'IMPOSTOR')).map(p => crew(p.color)).join('');
+  document.getElementById('winnerReveal').innerHTML = `
+    <h3 style="margin-top:0">The Impostor${imps.length>1?'s were':' was'}...</h3>
+    <div class="row" style="gap:16px">
+      ${imps.map(p => `<div class="row" style="gap:8px">${crew(p.color,'sm')}<b>${esc(p.name)}</b> <span class="pill ${p.alive?'red':'yellow'}">${p.alive?'SURVIVED':'EJECTED'}</span></div>`).join('')}
+    </div>
+  `;
+  show('victory');
+}
+function resetGame(){
+  game = null; current = null; save(); sfx.click(); show('home');
+}
+
+function openModal(s){
+  document.getElementById('modalContent').innerHTML = s;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){
+  stopTimer();
+  document.getElementById('modal').classList.remove('show');
+}
+function onlineInfo(){
+  sfx.click();
+  openModal(`
+    <h2 style="margin-top:0">🌐 Pass-and-Play Mode</h2>
+    <p>This upgraded build is a self-contained single-file web app designed to run completely offline on one shared phone, tablet, or laptop.</p>
+    <p class="notice">No external server or account needed—every setting, player color, task, and active match saves automatically in your browser.</p>
+    <button onclick="closeModal()" style="width:100%">GOT IT</button>
+  `);
+}
+
+document.getElementById('soundBtn').textContent = soundOn ? '🔊 SFX' : '🔇 MUTED';
+document.getElementById('heroCrew').innerHTML = [0,1,2,3,4,5,6,9,11,17].map(i => crew(i)).join('');
+updateHomeUI();
+if(game && game.started && !game.winner) show('game');
+</script>
+</body>
+</html>
